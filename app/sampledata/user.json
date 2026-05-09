@@ -3,9 +3,7 @@
     "id" : 1,
     "name": "Sophea Chou",
     "email": "sophea@email.com",
-    "status": "Active",
-    "initials": "SC",
-    "avatarColor": "#90CAF9"
+    "status": "Active"
   },
   {
     "id" : 2,
