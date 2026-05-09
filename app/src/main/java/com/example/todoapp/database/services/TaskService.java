@@ -8,6 +8,6 @@ import retrofit2.http.GET;
 
 public interface TaskService {
 
-    @GET("toladev0/TodoApp/refs/heads/main/app/sampledata/data.json")
+    @GET("app/sampledata/data.json")
     Call<List<Task>> getTasks();
 }

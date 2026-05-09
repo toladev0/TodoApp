@@ -1,6 +1,13 @@
 package com.example.todoapp.models;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+import com.google.gson.annotations.SerializedName;
+
+@Entity(tableName = "users")
 public class User {
+    @PrimaryKey
+    @SerializedName("id")
     private int userId;
     private String name;
     private String email;

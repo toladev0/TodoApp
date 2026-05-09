@@ -9,6 +9,6 @@ import retrofit2.http.GET;
 
 public interface UserService {
 
-    @GET("toladev0/TodoApp/refs/heads/main/app/sampledata/data.json")
+    @GET("app/sampledata/user.json")
     Call<List<User>> getUser();
 }

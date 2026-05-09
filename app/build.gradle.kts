@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.hilt)
 }
 
 android {
@@ -16,8 +17,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    dataBinding {
-        enable = true
+    buildFeatures {
+        dataBinding = true
     }
 
     buildTypes {
@@ -30,8 +31,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
@@ -53,6 +54,9 @@ dependencies {
     implementation(libs.room.rxjava3)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
+    implementation(libs.hilt.android)
+    implementation("javax.inject:javax.inject:1")
+    annotationProcessor(libs.hilt.compiler)
     annotationProcessor(libs.room.compiler)
 
     testImplementation(libs.junit)

@@ -7,10 +7,12 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
 import com.example.todoapp.models.TaskLocal;
+import com.example.todoapp.models.User;
 
-@Database(entities = {TaskLocal.class}, version = 1, exportSchema = false)
+@Database(entities = {TaskLocal.class, User.class}, version = 3, exportSchema = false)
 public abstract class TaskDb extends RoomDatabase {
     public abstract TaskDao taskDao();
+    public abstract UserDao userDao();
 
     public static volatile TaskDb INSTANCE;
 
@@ -20,6 +22,7 @@ public abstract class TaskDb extends RoomDatabase {
                 if(INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                                     TaskDb.class, "task_db")
+                            .fallbackToDestructiveMigration()
                             .build();
                 }
             }

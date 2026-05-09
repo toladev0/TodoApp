@@ -27,16 +27,22 @@ import com.example.todoapp.viewmodels.TaskViewModel;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import retrofit2.Retrofit;
-import retrofit2.converter.gson.GsonConverterFactory;
 import com.example.todoapp.database.services.TaskService;
 
+import javax.inject.Inject;
+
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class HomeFragment extends Fragment {
 
     private RecyclerView recyclerView;
     private TaskAdapter taskAdapter;
     private final List<Task> tasks = new ArrayList<>();
     private TaskViewModel taskViewModel;
+
+    @Inject
+    TaskService taskService;
 
     @Nullable
     @Override
@@ -58,15 +64,9 @@ public class HomeFragment extends Fragment {
     }
 
     private void loadTasks() {
-        Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl("https://raw.githubusercontent.com/")
-                .addConverterFactory(GsonConverterFactory.create())
-                .build();
-
-        TaskService taskService = retrofit.create(TaskService.class);
         Call<List<Task>> call = taskService.getTasks();
 
-        call.enqueue(new Callback<>() {
+        call.enqueue(new Callback<List<Task>>() {
             @SuppressLint("NotifyDataSetChanged")
             @Override
             public void onResponse(@NonNull Call<List<Task>> call, @NonNull Response<List<Task>> response) {
